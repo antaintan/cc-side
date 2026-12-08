@@ -2,6 +2,8 @@
 
 Side panel and status bar for Claude Code.
 
+![cc-side](docs/mode-all.png)
+
 - **Status**: model, branch, context usage (with breakdown), rate limits, cost, session time
 - **MCP**: configured servers, connection state, tool counts
 - **Git**: branch, ahead / behind, changed files for the open repo (or every repo one level below a multi-repo workspace)
@@ -33,7 +35,19 @@ Answer `y` to add the marketplace, then pick a scope.
 | `status` | status bar only |
 | `side` | side panel only |
 
+### `status`
+
+![status](docs/mode-status.png)
+
+### `side`
+
+The Status block moves into the panel.
+
+![side](docs/mode-side.png)
+
 The side panel docks beside the chat when the terminal is full screen and at least 110 columns wide.
+
+Screenshots use mock data.
 
 ## License
 
