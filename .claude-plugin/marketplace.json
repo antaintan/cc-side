@@ -1,0 +1,13 @@
+{
+  "name": "cc-side",
+  "owner": {
+    "name": "antaintan"
+  },
+  "plugins": [
+    {
+      "name": "cc-side",
+      "source": "./"
+    }
+  ],
+  "description": "cc-side: side panel and status bar for Claude Code."
+}

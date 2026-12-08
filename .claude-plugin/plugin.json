@@ -1,0 +1,24 @@
+{
+  "name": "cc-side",
+  "version": "0.1.0",
+  "description": "Side panel and status bar for Claude Code: model, branch, context, usage, session, MCP servers, and git status of each repo.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "mode": {
+      "type": "string",
+      "title": "Display mode",
+      "description": "all: status bar + side panel; status: status bar above the prompt only; side: side panel only",
+      "default": "all",
+      "options": [
+        "all",
+        "status",
+        "side"
+      ]
+    }
+  },
+  "author": {
+    "name": "antaintan"
+  },
+  "repository": "https://github.com/antaintan/cc-side",
+  "license": "MIT"
+}
