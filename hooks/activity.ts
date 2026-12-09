@@ -1,5 +1,6 @@
 // 工具活动、任务清单、子代理的纯函数（测试见 tests/side.test.tsx）
 import type { Activity, Agents, Task } from '../types'
+import { modelLabel } from './usage'
 
 /** 一次调用的对象：文件取文件名，其余取命令 / 模式 / 网址，压成一行最多 40 字 */
 export function target(e: Record<string, unknown>): string {
@@ -49,7 +50,7 @@ const DONE = new Set(['completed', 'failed', 'killed'])
 /** $.agent.list() → 进行中逐个列、结束的计数；seen 记第一次看到的时间（就地写入） */
 /** current：子代理 id → 它最近开始、还没结束的那次工具调用 */
 export function agentRows(
-  list: { id: string; description: string; type: string; status: string }[],
+  list: { id: string; description: string; type: string; status: string; model?: string }[],
   seen: Map<string, number>,
   now: number,
   current: Map<string, { id: string; tool: string; target: string }> = new Map(),
@@ -57,7 +58,7 @@ export function agentRows(
   for (const a of list) if (!seen.has(a.id)) seen.set(a.id, now)
   return {
     active: list.filter(a => ACTIVE.has(a.status)).map(a => {
-      const row = { id: a.id, description: a.description, type: a.type, status: a.status, since: seen.get(a.id) ?? now }
+      const row = { id: a.id, description: a.description, type: a.type, status: a.status, since: seen.get(a.id) ?? now, ...(a.model && { model: modelLabel(a.model) }) }
       const c = current.get(a.id)
       return c ? { ...row, tool: toolLabel(c.tool), target: c.target } : row
     }),

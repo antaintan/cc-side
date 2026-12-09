@@ -7,7 +7,7 @@ Side panel and status bar for Claude Code.
 - **Status**: model, branch, context usage (with breakdown), rate limits, cost, session time
 - **MCP**: configured servers, connection state, tool counts
 - **Git**: branch, ahead / behind, changed files for the open repo (or every repo one level below a multi-repo workspace)
-- **Activity**: running tools, subagents, tasks
+- **Activity**: running tools, subagents (with model), tasks
 
 ## Install
 

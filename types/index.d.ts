@@ -6,7 +6,7 @@ export type Activity = { running: { id: string; tool: string; target: string }[]
 /** 任务清单（TaskCreate / TaskUpdate 或 TodoWrite） */
 export type Task = { id: string; subject: string; status: 'pending' | 'in_progress' | 'completed'; active?: string }
 /** 子代理：进行中的逐个列（tool / target 为它正在调用的工具），结束的只计数；since 为面板第一次看到它的时间 */
-export type Agents = { active: { id: string; description: string; type: string; status: string; since: number; tool?: string; target?: string }[]; done: number }
+export type Agents = { active: { id: string; description: string; type: string; status: string; since: number; model?: string; tool?: string; target?: string }[]; done: number }
 /** MCP 服务器（口径同 /mcp）：connected 已连接 / auth 需要登录 / failed 配置了但没连上 */
 export type Mcp = { name: string; state: 'connected' | 'auth' | 'failed'; tools: number; health: string }
 /** 状态区：模型、上下文占用、用量窗口（与状态栏同源：$.session.usage） */

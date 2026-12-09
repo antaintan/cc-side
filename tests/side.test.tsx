@@ -213,3 +213,13 @@ test('子代理行带上它正在调用的工具（MCP 名去前缀），没在�
   expect(rows[0]).toEqual({ id: 'a', description: '找代码', type: 'Explore', status: 'running', since: 100, tool: 'find_symbol', target: 'Foo' })
   expect(rows[1]?.tool).toBeUndefined()
 })
+
+test('子代理行带上模型名（Opus 5.5 / Sonnet 4.8），没有模型的不带', () => {
+  const list = [
+    { id: 'a', description: '找代码', type: 'Explore', status: 'running', model: 'claude-sonnet-4-8' },
+    { id: 'b', description: '审查', type: 'review', status: 'running', model: 'claude-opus-5-5[1m]' },
+    { id: 'c', description: '队友', type: 'teammate', status: 'running' },
+  ]
+  const rows = agentRows(list, new Map(), 100).active
+  expect(rows.map(r => r.model)).toEqual(['Sonnet 4.8', 'Opus 5.5', undefined])
+})

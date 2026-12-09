@@ -1,6 +1,6 @@
 {
   "name": "cc-side",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Side panel and status bar for Claude Code: model, branch, context, usage, session, MCP servers, and git status of each repo.",
   "types": "./types/index.d.ts",
   "userConfig": {

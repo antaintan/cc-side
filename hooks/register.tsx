@@ -443,7 +443,7 @@ export const register: Register = (on, options) => {
             <Text bold>Agents ({ag.active.length} running)</Text>
             {ag.active.map(a => (
               <Box flexDirection="column">
-                <Text>  <Text color="cyan">◐</Text> <Text color="magenta">{a.type}</Text> {a.description}<Text dimColor>  {elapsed(now - a.since)}</Text></Text>
+                <Text>  <Text color="cyan">◐</Text> <Text color="magenta">{a.type}</Text>{a.model && <Text color="cyan"> [{a.model}]</Text>} {a.description}<Text dimColor>  {elapsed(now - a.since)}</Text></Text>
                 {a.tool && <Text>    <Text color="yellow">└</Text> {a.tool}<Text dimColor> {a.target}</Text></Text>}
               </Box>
             ))}
